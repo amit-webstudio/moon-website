@@ -257,3 +257,105 @@ h3 {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.review-rating,
+.review-stars,
+.review-slide figcaption {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.review-rating {
+  margin-bottom: 1rem;
+}
+
+.review-slider {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 0.6rem;
+  background: var(--panel);
+}
+
+.review-slides {
+  display: grid;
+}
+
+.review-slide {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.review-slide[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.review-slide blockquote {
+  max-width: 68ch;
+  margin: 0.75rem 0;
+}
+
+.review-stars {
+  letter-spacing: 0.12em;
+}
+
+.review-controls {
+  margin-top: 1.25rem;
+}
+
+.review-navigation,
+.review-dots {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.review-navigation {
+  gap: 0.5rem;
+}
+
+.review-navigation button,
+.review-dot {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.review-navigation button {
+  background-color: transparent;
+  font-size: 1rem;
+}
+
+.review-navigation button:hover {
+  background-color: var(--gold);
+}
+
+.review-dots {
+  margin-top: 0.5rem;
+}
+
+.review-dot {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+}
+
+.review-dot::before {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  content: "";
+}
+
+.review-dot[aria-current="true"]::before {
+  background: var(--gold);
+}
+
+.review-slider button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
