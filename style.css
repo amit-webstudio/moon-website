@@ -718,3 +718,79 @@ body:has(.photo-viewer[open]) {
     border-color: #32be92;
   }
 }
+
+@media (width < 768px) {
+  .hero:has(.hero-slider) {
+    min-height: 62vh;
+    align-items: end;
+    padding-block: 1rem 4rem;
+  }
+
+  .hero-slider img {
+    object-position: center 35%;
+  }
+
+  .hero-slider::after {
+    background: linear-gradient(to bottom, #0b122408, #0b12242b 20%, #0b1224ad 55%, #0b1224f5);
+  }
+
+  .hero:has(.hero-slider) h1 {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .hero:has(.hero-slider) .tagline {
+    margin-bottom: 0.35rem;
+  }
+
+  .hero:has(.hero-slider) .hero-lead,
+  .hero:has(.hero-slider) .hero-detail {
+    margin-top: 0.4rem;
+    line-height: 1.35;
+  }
+
+  .hero:has(.hero-slider) .hero-detail {
+    font-size: 0.9375rem;
+  }
+
+  .hero:has(.hero-slider) .actions {
+    margin-top: 1rem;
+  }
+
+  .slider-controls {
+    bottom: 0.5rem;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .photo-grid a {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-grid img {
+    object-position: center;
+  }
+}
+
+@media (width < 768px) and (height < 640px) {
+  .hero:has(.hero-slider) {
+    padding-top: 0.5rem;
+  }
+
+  .hero:has(.hero-slider) h1 {
+    font-size: 1.625rem;
+  }
+
+  .hero:has(.hero-slider) .hero-lead {
+    font-size: 1rem;
+  }
+
+  .hero:has(.hero-slider) .hero-detail {
+    font-size: 0.875rem;
+  }
+
+  .hero:has(.hero-slider) .actions {
+    margin-top: 0.5rem;
+  }
+}
