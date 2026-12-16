@@ -571,6 +571,53 @@ h3 {
   box-shadow: 0 6px 24px #0003;
 }
 
+.packages {
+  text-align: center;
+  padding-bottom: 0;
+}
+
+.section.packages > h2::after {
+  margin-inline: auto;
+}
+
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.package-card {
+  padding: 2rem 1rem;
+  border: 1px solid #f4ce7c66;
+  border-radius: 1.25rem;
+  background: linear-gradient(155deg, var(--panel), var(--navy));
+  box-shadow: 0 12px 30px #0003;
+}
+
+.package-card:nth-child(2) {
+  border-color: var(--gold);
+  background: radial-gradient(ellipse at top, #f4ce7c24, transparent 75%), var(--panel);
+}
+
+.package-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.package-card p {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--gold);
+  font: 600 clamp(2rem, 4vw, 3rem)/1.2 Georgia, serif;
+}
+
+@media (max-width: 760px) {
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 #services .service {
   position: relative;
   overflow: hidden;
