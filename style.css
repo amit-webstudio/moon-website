@@ -829,7 +829,7 @@ body:has(.photo-viewer[open]) {
 
 @media (min-width: 60rem) {
   .footer-inner {
-    grid-template-columns: 2fr 1fr 3fr;
+    grid-template-columns: 2fr 1fr 1fr 3fr;
   }
 
   .footer-contact {
@@ -972,4 +972,9 @@ body:has(.photo-viewer[open]) {
   .full-setup .hero-slider::after {
     background: linear-gradient(transparent 38%, #0b122490 64%, var(--navy));
   }
+}
+
+.gallery-more[hidden],
+.photo-grid a[hidden] {
+  display: none;
 }

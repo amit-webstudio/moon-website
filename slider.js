@@ -62,15 +62,17 @@
 
   const grid = document.querySelector(".photo-grid");
   const more = document.querySelector(".gallery-more");
-  const extra = [...grid.children].slice(12);
-  extra.forEach(link => link.hidden = true);
-  more.hidden = !extra.length;
-  more.addEventListener("click", () => {
-    extra.forEach(link => link.hidden = false);
-    more.setAttribute("aria-expanded", "true");
-    more.hidden = true;
-    extra[0].focus({ preventScroll: true });
-  });
+  if (more) {
+    const extra = [...grid.children].slice(12);
+    extra.forEach(link => link.hidden = true);
+    more.hidden = !extra.length;
+    more.addEventListener("click", () => {
+      extra.forEach(link => link.hidden = false);
+      more.setAttribute("aria-expanded", "true");
+      more.hidden = true;
+      extra[0].focus({ preventScroll: true });
+    });
+  }
 
   const viewer = document.createElement("dialog");
   viewer.className = "photo-viewer";
