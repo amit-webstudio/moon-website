@@ -105,21 +105,44 @@ nav a:hover,
 }
 
 .hero:has(.hero-slider) {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  padding: clamp(2rem, 5vw, 5rem) 1rem;
-  grid-template-columns: minmax(0, 35rem);
+  place-items: center;
+  min-height: 70vh;
+  padding-block: 3.5rem 5rem;
 }
 
-.hero-slider {
+.hero-slider,
+.hero-slider::after {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slider::after {
+  content: "";
+  background: linear-gradient(#0b12248c, #0b1224a6 55%, #0b122499);
+}
+
+.hero:has(.hero-slider) .container {
   position: relative;
-  aspect-ratio: 5 / 4;
-  overflow: hidden;
-  border: 1px solid var(--gold);
-  border-radius: 1.25rem;
-  background: var(--panel);
+  z-index: 1;
+  max-width: 42rem;
+  text-shadow: 0 2px 8px var(--navy);
+}
+
+.hero:has(.hero-slider) .hero-detail {
+  color: white;
+  text-wrap: pretty;
+}
+
+.hero:has(.hero-slider) .button {
+  min-height: 48px;
+  text-shadow: none;
+}
+
+.hero:has(.hero-slider) .button-outline:not(:hover) {
+  background: #0b1224cc;
 }
 
 .hero-slider img,
@@ -133,7 +156,8 @@ nav a:hover,
 .hero-slider img {
   position: absolute;
   inset: 0;
-  transition: opacity 450ms ease;
+  object-position: center;
+  transition: opacity 800ms ease;
 }
 
 .hero-slider img[aria-hidden="true"] {
@@ -142,6 +166,7 @@ nav a:hover,
 
 .slider-controls {
   position: absolute;
+  z-index: 2;
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
@@ -193,7 +218,7 @@ nav a:hover,
 
 @media (min-width: 52rem) {
   .hero:has(.hero-slider) {
-    grid-template-columns: repeat(2, minmax(0, 34rem));
+    min-height: 85vh;
   }
 
   .hero:has(.hero-slider) h1 {

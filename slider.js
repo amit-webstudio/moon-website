@@ -1,4 +1,5 @@
 const slider = document.querySelector(".hero-slider");
+const hero = slider.closest(".hero");
 const slides = [...slider.querySelectorAll("img")];
 const controls = document.createElement("div");
 controls.className = "slider-controls";
@@ -19,7 +20,7 @@ function pause() {
 
 function resume() {
   pause();
-  if (!slider.matches(":hover, :focus-within")) {
+  if (!hero.matches(":hover, :focus-within")) {
     timer = setInterval(() => showSlide((current + 1) % slides.length), 4000);
   }
 }
@@ -34,9 +35,9 @@ const dots = slides.map((slide, i) => {
 });
 
 slider.append(controls);
-slider.addEventListener("mouseenter", pause);
-slider.addEventListener("mouseleave", resume);
-slider.addEventListener("focusin", pause);
-slider.addEventListener("focusout", resume);
+hero.addEventListener("mouseenter", pause);
+hero.addEventListener("mouseleave", resume);
+hero.addEventListener("focusin", pause);
+hero.addEventListener("focusout", () => queueMicrotask(resume));
 showSlide(0);
 resume();
