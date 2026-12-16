@@ -1,0 +1,12 @@
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+RewriteRule ^service\.html$ https://moon-balloon-decoration.com/#services [R=301,L,NE]
+RewriteRule ^gallery\.html$ https://moon-balloon-decoration.com/#gallery-title [R=301,L,NE]
+
+RewriteCond %{THE_REQUEST} "\s/+index\.html(?:[?\s])"
+RewriteRule ^index\.html$ https://moon-balloon-decoration.com/ [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.moon-balloon-decoration\.com$ [NC]
+RewriteRule ^ https://moon-balloon-decoration.com%{REQUEST_URI} [R=301,L,NE]

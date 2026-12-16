@@ -97,6 +97,24 @@ nav a:hover,
   text-underline-offset: 0.2em;
 }
 
+.rating-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding: 0.65rem 1rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.rating-strip a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .hero {
   padding-block: clamp(4.5rem, 12vw, 9rem);
   border-bottom: 1px solid var(--border);
