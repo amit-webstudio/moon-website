@@ -100,19 +100,40 @@ nav a:hover,
 .rating-strip {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 0.25rem 1rem;
-  padding: 0.65rem 1rem;
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
+  gap: 0.35rem 1.25rem;
+  padding: 0.75rem 1rem;
+  background: radial-gradient(ellipse at center, #24314b, var(--navy) 78%);
+  border-block: 1px solid #f4ce7c55;
   font-size: 0.95rem;
   text-align: center;
 }
 
+.rating-strip .review-stars {
+  color: var(--gold);
+  font-size: 1.15rem;
+  text-shadow: 0 0 12px #f4ce7c55;
+}
+
 .rating-strip a {
   color: var(--gold);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  border: 1px solid #f4ce7c88;
+  border-radius: 2rem;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rating-strip a:is(:hover, :focus-visible) {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+@media (max-width: 760px) {
+  .rating-strip {
+    flex-direction: column;
+  }
 }
 
 .hero {
@@ -572,6 +593,9 @@ h3 {
 }
 
 .packages {
+  width: calc(100% - 2rem);
+  max-width: 70rem;
+  grid-column: 1 / -1;
   text-align: center;
   padding-bottom: 0;
 }
@@ -582,7 +606,8 @@ h3 {
 
 .package-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
 }
 
@@ -612,9 +637,9 @@ h3 {
   font: 600 clamp(2rem, 4vw, 3rem)/1.2 Georgia, serif;
 }
 
-@media (max-width: 760px) {
+@media (min-width: 761px) {
   .package-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
