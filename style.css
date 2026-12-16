@@ -109,7 +109,8 @@ nav a:hover,
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-height: 70vh;
+  min-height: 100vh;
+  min-height: 100svh;
   padding-block: 3.5rem 5rem;
 }
 
@@ -127,12 +128,15 @@ nav a:hover,
 .hero:has(.hero-slider) .container {
   position: relative;
   z-index: 1;
-  max-width: 42rem;
+  max-width: 54rem;
   text-shadow: 0 2px 8px var(--navy);
 }
 
 .hero:has(.hero-slider) .hero-detail {
   color: white;
+  max-width: 58ch;
+  margin: 1rem auto 0;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
   text-wrap: pretty;
 }
 
@@ -179,8 +183,8 @@ nav a:hover,
 .slider-controls button {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 32px;
+  width: 36px;
+  height: 40px;
   border: 0;
   cursor: pointer;
   background: transparent;
@@ -200,7 +204,7 @@ nav a:hover,
 
 .photo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
@@ -217,12 +221,8 @@ nav a:hover,
 }
 
 @media (min-width: 52rem) {
-  .hero:has(.hero-slider) {
-    min-height: 85vh;
-  }
-
   .hero:has(.hero-slider) h1 {
-    font-size: clamp(2.5rem, 4.6vw, 4rem);
+    font-size: clamp(3.5rem, 6vw, 5rem);
   }
 }
 
@@ -277,7 +277,7 @@ h1 {
   min-height: 44px;
   padding: 0.55rem 1.1rem;
   border: 1px solid var(--gold);
-  border-radius: 0.4rem;
+  border-radius: 2rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -297,7 +297,7 @@ h1 {
 }
 
 .section {
-  padding-block: clamp(3rem, 7vw, 5rem);
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
 }
 
 h2 {
@@ -319,7 +319,8 @@ h2 {
   padding: 1.5rem;
   border: 1px solid var(--border);
   border-top-color: var(--gold);
-  border-radius: 0.6rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px #02061540;
   background: var(--panel);
 }
 
@@ -505,4 +506,215 @@ h3 {
 .blog-copy p + p,
 .blog-return {
   margin-top: 1.5rem;
+}
+
+.site-header {
+  background: #0a1020;
+  border-color: #f4ce7c42;
+}
+
+.brand {
+  font: bold clamp(1.2rem, 2vw, 1.55rem) Georgia, serif;
+}
+
+.hero:has(.hero-slider) h1,
+.section > h2,
+.benefits-section > .container > h2 {
+  font-family: Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.section > h2::after,
+.benefits-section > .container > h2::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 3px;
+  background: var(--gold);
+  margin: 1rem 0 2rem;
+}
+
+.hero:has(.hero-slider) .button {
+  min-width: min(9rem, 41vw);
+  padding-inline: 0.8rem;
+}
+
+.button-gold:not(:hover) {
+  background: linear-gradient(115deg, #ffe4a7, #e9b956);
+  box-shadow: 0 6px 24px #0003;
+}
+
+#services .service {
+  position: relative;
+  overflow: hidden;
+  padding: 0 0 1.5rem;
+}
+
+#services .service > :not(img) {
+  margin-inline: 1.35rem;
+}
+
+.service-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 1.5rem;
+}
+
+#services h3 a {
+  text-decoration: none;
+}
+
+#services h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+#services .button {
+  position: relative;
+  z-index: 1;
+}
+
+#services .service:is(:hover, :focus-within) {
+  border-color: var(--gold);
+}
+
+.photo-grid a {
+  box-shadow: 0 8px 24px #0004;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .photo-grid img, .service-photo {
+    transition: transform 350ms ease;
+  }
+
+  .photo-grid a:hover img, #services .service:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.gallery-more:not([hidden]) {
+  display: flex;
+  margin: 2rem auto 0;
+  min-height: 48px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.gallery-more:not(:hover) {
+  background: transparent;
+}
+
+.photo-viewer {
+  padding: 0;
+  border: 1px solid var(--gold);
+  border-radius: 1rem;
+  background: var(--navy);
+}
+
+.photo-viewer::backdrop {
+  background: #030817ed;
+}
+
+.photo-viewer img {
+  display: block;
+  max-width: 90vw;
+  max-height: 85svh;
+  object-fit: contain;
+}
+
+.photo-viewer button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 44px;
+  height: 44px;
+  color: white;
+  font-size: 1.7rem;
+  background: var(--navy);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+body:has(.photo-viewer[open]) {
+  overflow: hidden;
+}
+
+@media (min-width: 38rem) {
+  .photo-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #services .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .photo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #services .service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 51.99rem) {
+  .photo-grid {
+    gap: 0.65rem;
+  }
+
+  .header-inner nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    min-width: 0;
+  }
+
+  .header-inner {
+    gap: 0.25rem;
+    padding-block: 0.75rem 0.25rem;
+  }
+
+  .header-phone {
+    font-size: 0.82rem;
+  }
+
+  html {
+    scroll-padding-bottom: 5rem;
+  }
+
+  body {
+    padding-bottom: calc(70px + env(safe-area-inset-bottom));
+  }
+
+  .footer-inner .actions {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--navy);
+    box-shadow: 0 -8px 24px #0005;
+    border-top: 1px solid #f4ce7c55;
+  }
+
+  .footer-inner .button {
+    flex: 1;
+    min-height: 48px;
+    padding-inline: 0.5rem;
+  }
+
+  .footer-inner .button-gold::after {
+    content: "Now";
+    margin-left: 0.25em;
+  }
+
+  .footer-inner .button-outline {
+    color: white;
+    background: #087953;
+    border-color: #32be92;
+  }
 }
