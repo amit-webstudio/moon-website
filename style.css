@@ -951,6 +951,26 @@ body:has(.photo-viewer[open]) {
   justify-self: start;
 }
 
+.footer-social {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.footer-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #f4ce7c88;
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+.footer-social a:is(:hover, :focus-visible) {
+  background: var(--gold);
+  color: var(--navy);
+}
+
 .footer-inner nav {
   display: grid;
   margin: 0;

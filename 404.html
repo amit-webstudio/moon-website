@@ -26,6 +26,9 @@
     .footer-inner { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
     .footer-inner nav, .footer-contact { display: grid; align-content: start; gap: .5rem; }
     .footer-contact .actions { justify-content: start; }
+    .footer-social { display: flex; gap: .75rem; }
+    .footer-social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #f4ce7c88; border-radius: 50%; color: #ffd781; }
+    .footer-social a:is(:hover, :focus-visible) { background: #ffd781; color: #0b1224; }
     h3 { margin: 0; }
     .brand {
       display: inline-flex;
@@ -115,6 +118,20 @@
         <a class="brand" href="https://moon-balloon-decoration.com/"><img src="https://moon-balloon-decoration.com/images/logo.png" width="36" height="36" alt="">Moon Balloon Decoration</a>
         <a class="footer-phone" href="tel:06360622451">063606 22451</a>
         <a class="footer-email" href="mailto:hello@moon-balloon-decoration.com">hello@moon-balloon-decoration.com</a>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/moon_balloon_decoration/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="6"/>
+              <circle cx="12" cy="12" r="4.5"/>
+              <circle cx="18" cy="6" r="1.25" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/people/Moon-balloon-decoration/61590756984931/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 23V13h3.4l.6-4h-4V6.6C14 5.4 14.5 5 16 5h2V1.3C17 1.1 15.9 1 14.8 1 11.7 1 10 3 10 6.3V9H6.5v4H10v10Z"/>
+            </svg>
+          </a>
+        </div>
         <div class="actions">
           <a class="button button-gold" href="tel:06360622451">Call</a>
           <a class="button button-outline" href="https://wa.me/916360622451">WhatsApp</a>
