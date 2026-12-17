@@ -945,6 +945,12 @@ body:has(.photo-viewer[open]) {
   grid-column: 1 / -1;
 }
 
+.footer-email {
+  color: var(--gold);
+  overflow-wrap: anywhere;
+  justify-self: start;
+}
+
 .footer-inner nav {
   display: grid;
   margin: 0;
